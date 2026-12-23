@@ -1,0 +1,42 @@
+Question 1: Customizing the Maven Build Lifecycle
+=================================================
+
+Project: maven-automation
+
+What was added
+--------------
+Two plugin executions were added to the <build><plugins> section of pom.xml.
+Both run in the "test" phase, so they run automatically after "mvn test".
+
+1. Surefire HTML report (maven-surefire-report-plugin)
+   - Goal: report-only
+   - Reads the XML files that Surefire writes to target/surefire-reports.
+   - Creates an HTML report at target/site/surefire-report.html.
+   - Why: gives a readable summary of test results that can be shared.
+
+2. Log cleanup (maven-antrun-plugin)
+   - Goal: run, with a <delete> task.
+   - Deletes every *.log file in the logs/ folder after the tests finish.
+   - Why: keeps the project folder clean between runs.
+
+Order of execution
+------------------
+Both executions are bound to the "test" phase. Maven runs executions in
+the same phase in the order they appear in pom.xml, so the report is
+created first and then the logs are deleted.
+
+How to run
+----------
+  mvn test                 runs the tests, writes the report, then deletes logs
+  mvn surefire-report:report-only   creates the report by hand, from the last run
+
+Known behaviour
+---------------
+- If a test fails, Maven stops the "test" phase, so the report and the log
+  cleanup may not run. In that case, run "mvn surefire-report:report-only"
+  by hand to create the report.
+- The logs/ folder must exist. Otherwise the cleanup step does nothing.
+
+Files changed
+-------------
+- pom.xml: two plugin entries added (listed above).

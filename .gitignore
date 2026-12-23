@@ -1,0 +1,5 @@
+# Project exclude paths
+/parent-project/api-tests/target/
+/parent-project/core/target/
+/parent-project/target/
+/parent-project/ui-tests/target/
